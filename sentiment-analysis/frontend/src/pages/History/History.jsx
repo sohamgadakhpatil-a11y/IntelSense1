@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 
 import { motion } from "framer-motion";
 
@@ -12,6 +12,8 @@ import {
     FaMeh,
     FaFrown,
 } from "react-icons/fa";
+
+import { fetchHistory } from "../../services/api";
 
 
 // UI Components
@@ -37,60 +39,35 @@ const History = () => {
 
     const [page, setPage] = useState(1);
 
+    const [history, setHistory] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState("");
 
+    useEffect(() => {
+        const loadHistory = async () => {
+            setLoading(true);
+            setError("");
 
-    const predictions = [
+            try {
+                const data = await fetchHistory();
+                setHistory(data || []);
+            } catch (err) {
+                console.error(err);
+                setError(err?.response?.data?.message || "Unable to load prediction history.");
+            } finally {
+                setLoading(false);
+            }
+        };
 
-        {
-            id:1,
-            text:
-                "The product quality is excellent and delivery was very fast.",
-            sentiment:"Positive",
-            confidence:96,
-            date:"22 July 2026",
-        },
-
-
-        {
-            id:2,
-            text:
-                "Customer service was disappointing and response was slow.",
-            sentiment:"Negative",
-            confidence:91,
-            date:"21 July 2026",
-        },
-
-
-        {
-            id:3,
-            text:
-                "The application experience was average.",
-            sentiment:"Neutral",
-            confidence:82,
-            date:"20 July 2026",
-        },
-
-
-        {
-            id:4,
-            text:
-                "Amazing experience. Highly recommended.",
-            sentiment:"Positive",
-            confidence:98,
-            date:"19 July 2026",
-        },
-
-
-    ];
-
-
+        loadHistory();
+    }, []);
 
     const filteredData =
-        predictions.filter((item)=>{
+        history.filter((item)=>{
 
 
             const matchesSearch =
-                item.text
+                item.feedbackText
                     .toLowerCase()
                     .includes(
                         search.toLowerCase()
@@ -100,7 +77,7 @@ const History = () => {
             const matchesFilter =
                 filter==="All"
                 ||
-                item.sentiment===filter;
+                item.predictedSentiment===filter;
 
 
             return matchesSearch && matchesFilter;
@@ -307,28 +284,25 @@ const History = () => {
                 "
             >
 
-
-                {
-                    filteredData.map((item)=>(
-
-
+                {loading ? (
+                    <div className="rounded-3xl border border-white/10 bg-slate-900/80 p-10 text-center text-gray-400">
+                        Loading prediction history...
+                    </div>
+                ) : error ? (
+                    <div className="rounded-3xl border border-red-500/20 bg-red-500/10 p-10 text-center text-red-200">
+                        {error}
+                    </div>
+                ) : filteredData.length === 0 ? (
+                    <div className="rounded-3xl border border-white/10 bg-slate-900/80 p-10 text-center text-gray-400">
+                        No saved prediction history found. Generate a prediction and save it to your account.
+                    </div>
+                ) : (
+                    filteredData.map((item) => (
                         <motion.div
-
                             key={item.id}
-
-                            initial={{
-                                opacity:0,
-                                y:20
-                            }}
-
-                            animate={{
-                                opacity:1,
-                                y:0
-                            }}
-
+                            initial={{ opacity: 0, y: 20 }}
+                            animate={{ opacity: 1, y: 0 }}
                         >
-
-
                             <GlassCard>
 
 
@@ -368,7 +342,7 @@ const History = () => {
                                             <Badge
                                                 variant={
                                                     sentimentVariant(
-                                                        item.sentiment
+                                                        item.predictedSentiment
                                                     )
                                                 }
                                             >
@@ -383,11 +357,11 @@ const History = () => {
 
                                                     {
                                                         sentimentIcon(
-                                                            item.sentiment
+                                                            item.predictedSentiment
                                                         )
                                                     }
 
-                                                    {item.sentiment}
+                                                    {item.predictedSentiment}
 
                                                 </span>
 
@@ -416,7 +390,7 @@ const History = () => {
                                             "
                                         >
 
-                                            {item.date}
+                                            {item.submittedBy || item.source || "Unknown source"}
 
                                         </p>
 
@@ -436,7 +410,7 @@ const History = () => {
                                         <ProgressBar
 
                                             value={
-                                                item.confidence
+                                                item.confidenceScore || 0
                                             }
 
                                             label="Confidence"
@@ -482,7 +456,7 @@ const History = () => {
 
 
                     ))
-                }
+                )}
 
 
             </div>
@@ -551,7 +525,7 @@ const History = () => {
                                 "
                             >
 
-                                {selectedItem.text}
+                                {selectedItem.feedbackText}
 
                             </p>
 
@@ -561,13 +535,13 @@ const History = () => {
 
                                 variant={
                                     sentimentVariant(
-                                        selectedItem.sentiment
+                                        selectedItem.predictedSentiment
                                     )
                                 }
 
                             >
 
-                                {selectedItem.sentiment}
+                                {selectedItem.predictedSentiment}
 
                             </Badge>
 
@@ -576,7 +550,7 @@ const History = () => {
                             <ProgressBar
 
                                 value={
-                                    selectedItem.confidence
+                                    selectedItem.confidenceScore || 0
                                 }
 
                                 label="AI Confidence"

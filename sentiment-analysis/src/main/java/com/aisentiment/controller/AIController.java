@@ -1,5 +1,6 @@
 package com.aisentiment.controller;
 
+import com.aisentiment.dto.request.PredictionRequest;
 import com.aisentiment.dto.response.PredictionResponse;
 import com.aisentiment.service.AIService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -10,16 +11,15 @@ import org.springframework.web.bind.annotation.*;
 @CrossOrigin("*")
 public class AIController {
 
+    private final AIService aiService;
+
     @Autowired
-    private AIService aiService;
-
-    @PostMapping("/predict")
-    public PredictionResponse predict(
-            @RequestBody String text
-    ) {
-
-        return aiService.predict(text);
-
+    public AIController(AIService aiService) {
+        this.aiService = aiService;
     }
 
+    @PostMapping("/predict")
+    public PredictionResponse predict(@RequestBody PredictionRequest request) {
+        return aiService.predict(request.getText());
+    }
 }

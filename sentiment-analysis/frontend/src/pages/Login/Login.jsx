@@ -13,55 +13,41 @@ import {
 import {
     Link,
     useNavigate,
+    useLocation,
 } from "react-router-dom";
-
-
+import { useAuth } from "../../context/AuthContext";
 
 const Login = () => {
-
-
     const navigate = useNavigate();
-
+    const location = useLocation();
+    const { login, loading } = useAuth();
 
     const [showPassword, setShowPassword] = useState(false);
-
+    const [message, setMessage] = useState("");
 
     const [formData, setFormData] = useState({
-
         email: "",
         password: "",
-
     });
 
-
-
     const handleChange = (e) => {
-
         setFormData({
-
             ...formData,
-
             [e.target.name]: e.target.value,
-
         });
-
     };
 
-
-
-    const handleSubmit = (e) => {
-
+    const handleSubmit = async (e) => {
         e.preventDefault();
+        setMessage("");
 
-
-        console.log(formData);
-
-
-        // Temporary navigation
-        // Replace with API authentication later
-
-        navigate("/dashboard");
-
+        const result = await login(formData);
+        if (result.success) {
+            const redirectPath = location.state?.from?.pathname || "/dashboard";
+            navigate(redirectPath, { replace: true });
+        } else {
+            setMessage(result.message);
+        }
     };
 
 
@@ -200,6 +186,12 @@ const Login = () => {
 
 
 
+
+                {message && (
+                    <div className="mb-5 rounded-xl border border-red-400/30 bg-red-500/10 p-3 text-sm text-red-300">
+                        {message}
+                    </div>
+                )}
 
                 <form
                     onSubmit={handleSubmit}

@@ -17,15 +17,13 @@ import {
     Link,
     useNavigate,
 } from "react-router-dom";
-
-
+import { useAuth } from "../../context/AuthContext";
 
 const Register = () => {
 
 
     const navigate = useNavigate();
-
-
+    const { register, loading } = useAuth();
 
     const [showPassword, setShowPassword] = useState(false);
 
@@ -69,7 +67,7 @@ const Register = () => {
 
 
 
-    const handleSubmit = (e)=>{
+    const handleSubmit = async (e)=>{
 
 
         e.preventDefault();
@@ -105,15 +103,17 @@ const Register = () => {
 
         setError("");
 
+        const result = await register({
+            fullName: formData.name,
+            email: formData.email,
+            password: formData.password,
+        });
 
-
-        console.log(formData);
-
-
-
-        // Replace with backend API later
-
-        navigate("/dashboard");
+        if (result.success) {
+            navigate("/dashboard", { replace: true });
+        } else {
+            setError(result.message);
+        }
 
 
     };
@@ -657,6 +657,8 @@ const Register = () => {
 
                         type="submit"
 
+                        disabled={loading}
+
                         className="
                         w-full
                         py-3
@@ -670,13 +672,14 @@ const Register = () => {
                         items-center
                         justify-center
                         gap-2
+                        disabled:opacity-70
                         "
 
                     >
 
                         <FaUserPlus />
 
-                        Create Account
+                        {loading ? "Creating account..." : "Create Account"}
 
 
                     </motion.button>

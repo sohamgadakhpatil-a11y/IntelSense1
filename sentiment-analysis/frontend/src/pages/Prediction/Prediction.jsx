@@ -2,6 +2,9 @@ import React, { useState } from "react";
 
 import { motion } from "framer-motion";
 
+import { predictSentiment, submitFeedback } from "../../services/api";
+import { useAuth } from "../../context/AuthContext";
+
 import {
     FaBrain,
     FaRobot,
@@ -20,7 +23,7 @@ import GlassCard from "../../components/ui/GlassCard";
 import Badge from "../../components/ui/Badge";
 import ProgressBar from "../../components/ui/ProgressBar";
 import Button from "../../components/ui/Button";
-import Textarea from "../../components/ui/Textarea";
+import Textarea from "../../components/ui/TextArea";
 import MetricCard from "../../components/ui/MetricCard";
 
 
@@ -31,58 +34,87 @@ const Prediction = () => {
     const [text, setText] = useState("");
 
     const [prediction, setPrediction] = useState(null);
+    const [loading, setLoading] = useState(false);
+    const [error, setError] = useState("");
+    const [saved, setSaved] = useState(false);
+    const [saving, setSaving] = useState(false);
+    const [saveMessage, setSaveMessage] = useState("");
 
+    const { isAuthenticated } = useAuth();
 
+    const mapPrediction = (response) => {
+        const sentiment = response?.sentiment || "Neutral";
+        const confidence = Math.round((response?.confidence || 0) * 100);
 
-    const handlePrediction = () => {
+        const normalized = sentiment.toLowerCase();
 
+        if (normalized === "negative") {
+            return {
+                sentiment,
+                confidence,
+                icon: <FaFrown />,
+                variant: "danger",
+            };
+        }
 
-        if(!text.trim()) return;
+        if (normalized === "positive") {
+            return {
+                sentiment,
+                confidence,
+                icon: <FaSmile />,
+                variant: "success",
+            };
+        }
 
+        return {
+            sentiment: sentiment || "Neutral",
+            confidence,
+            icon: <FaMeh />,
+            variant: "warning",
+        };
+    };
 
+    const handlePrediction = async () => {
+        if (!text.trim()) return;
 
-        // Temporary AI prediction simulation
-        // Replace with FastAPI backend API call later
+        setLoading(true);
+        setError("");
+        setPrediction(null);
 
-        const results = [
+        try {
+            const response = await predictSentiment(text.trim());
+            setPrediction(mapPrediction(response));
+            setSaved(false);
+            setSaveMessage("");
+        } catch (err) {
+            console.error(err);
+            setError(err?.response?.data?.message || "Unable to connect to the AI backend right now.");
+        } finally {
+            setLoading(false);
+        }
+    };
 
-            {
-                sentiment:"Positive",
-                confidence:94,
-                icon:<FaSmile />,
-                variant:"success",
-            },
+    const handleSavePrediction = async () => {
+        if (!prediction || !text.trim()) return;
 
-            {
-                sentiment:"Neutral",
-                confidence:78,
-                icon:<FaMeh />,
-                variant:"warning",
-            },
+        setSaving(true);
+        setSaveMessage("");
 
-            {
-                sentiment:"Negative",
-                confidence:89,
-                icon:<FaFrown />,
-                variant:"danger",
-            },
-
-        ];
-
-
-
-        const random =
-            results[
-                Math.floor(
-                    Math.random() * results.length
-                )
-                ];
-
-
-
-        setPrediction(random);
-
-
+        try {
+            await submitFeedback({
+                feedbackText: text.trim(),
+                rating: 5,
+                language: "English",
+                source: "Web",
+            });
+            setSaved(true);
+            setSaveMessage("Prediction saved to your history.");
+        } catch (err) {
+            console.error(err);
+            setSaveMessage(err?.response?.data?.message || "Unable to save prediction to history.");
+        } finally {
+            setSaving(false);
+        }
     };
 
 
@@ -242,6 +274,8 @@ const Prediction = () => {
                         onClick={
                             handlePrediction
                         }
+                        loading={loading}
+                        disabled={loading || !text.trim()}
 
                         className="
                         mt-6
@@ -255,6 +289,25 @@ const Prediction = () => {
                         Analyze Sentiment
 
                     </Button>
+
+                    {prediction && (
+                        <div className="mt-4 space-y-3">
+                            <Button
+                                onClick={handleSavePrediction}
+                                loading={saving}
+                                disabled={saving || !isAuthenticated}
+                                className="w-full"
+                            >
+                                {isAuthenticated ? "Save Prediction" : "Login to Save"}
+                            </Button>
+
+                            {saveMessage && (
+                                <div className="text-sm text-gray-300">
+                                    {saveMessage}
+                                </div>
+                            )}
+                        </div>
+                    )}
 
 
                 </GlassCard>
@@ -288,15 +341,16 @@ const Prediction = () => {
 
 
 
-                    {
-                        prediction
-                            ?
-
-                            <div
-                                className="
+                    {error ? (
+                        <div className="rounded-xl border border-red-500/30 bg-red-500/10 p-4 text-sm text-red-300">
+                            {error}
+                        </div>
+                    ) : prediction ? (
+                        <div
+                            className="
                             space-y-6
                             "
-                            >
+                        >
 
 
 
@@ -405,24 +459,17 @@ const Prediction = () => {
                             </div>
 
 
-                            :
-
-
-                            <div
-                                className="
+                    ) : (
+                        <div
+                            className="
                             text-center
                             text-gray-500
                             py-16
                             "
-                            >
-
-                                Submit feedback to
-                                generate prediction.
-
-
-                            </div>
-
-                    }
+                        >
+                            Submit feedback to generate prediction.
+                        </div>
+                    )}
 
 
 

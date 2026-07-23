@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 
 import { motion } from "framer-motion";
 
@@ -11,6 +11,8 @@ import {
     FaDatabase,
     FaArrowUp,
 } from "react-icons/fa";
+
+import { fetchAnalytics } from "../../services/api";
 
 
 // UI Components
@@ -35,32 +37,54 @@ const Analytics = () => {
 
     const [date,setDate] = useState(null);
 
+    const [analytics, setAnalytics] = useState(null);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState("");
+
+    useEffect(() => {
+        const loadAnalytics = async () => {
+            setLoading(true);
+            setError("");
+
+            try {
+                const data = await fetchAnalytics();
+                setAnalytics(data);
+            } catch (err) {
+                console.error(err);
+                setError(err?.response?.data?.message || "Unable to load analytics data.");
+            } finally {
+                setLoading(false);
+            }
+        };
+
+        loadAnalytics();
+    }, []);
 
 
     const sentimentData = [
 
         {
-            title:"Positive Sentiment",
-            value:"72%",
-            icon:<FaSmile />,
-            color:"green",
-            change:"+8%"
+            title: "Positive Sentiment",
+            value: analytics ? `${analytics.positiveRatio?.toFixed(0)}%` : "—",
+            icon: <FaSmile />,
+            color: "green",
+            change: analytics ? "+0.0%" : ""
         },
 
         {
-            title:"Neutral Sentiment",
-            value:"18%",
-            icon:<FaMeh />,
-            color:"cyan",
-            change:"+2%"
+            title: "Neutral Sentiment",
+            value: analytics ? `${analytics.neutralRatio?.toFixed(0)}%` : "—",
+            icon: <FaMeh />,
+            color: "cyan",
+            change: analytics ? "+0.0%" : ""
         },
 
         {
-            title:"Negative Sentiment",
-            value:"10%",
-            icon:<FaFrown />,
-            color:"orange",
-            change:"-4%"
+            title: "Negative Sentiment",
+            value: analytics ? `${analytics.negativeRatio?.toFixed(0)}%` : "—",
+            icon: <FaFrown />,
+            color: "orange",
+            change: analytics ? "-0.0%" : ""
         },
 
     ];
@@ -70,32 +94,32 @@ const Analytics = () => {
     const metrics = [
 
         {
-            title:"Total Predictions",
-            value:"24,560",
-            icon:<FaRobot />,
-            change:"+12%",
-            color:"cyan",
-            description:"AI sentiment predictions processed"
+            title: "Total Predictions",
+            value: analytics ? `${analytics.totalPredictions}` : "—",
+            icon: <FaRobot />,
+            change: "",
+            color: "cyan",
+            description: "AI sentiment predictions processed"
         },
 
 
         {
-            title:"Model Accuracy",
-            value:"96.8%",
-            icon:<FaChartLine />,
-            change:"+3%",
-            color:"green",
-            description:"Transformer model performance"
+            title: "Positive Ratio",
+            value: analytics ? `${analytics.positiveRatio?.toFixed(0)}%` : "—",
+            icon: <FaChartLine />,
+            change: "",
+            color: "green",
+            description: "Positive sentiment share"
         },
 
 
         {
-            title:"Dataset Size",
-            value:"1.2M",
-            icon:<FaDatabase />,
-            change:"+15%",
-            color:"purple",
-            description:"Training and analysis records"
+            title: "Neutral & Negative",
+            value: analytics ? `${analytics.neutralRatio?.toFixed(0)}% / ${analytics.negativeRatio?.toFixed(0)}%` : "—",
+            icon: <FaDatabase />,
+            change: "",
+            color: "purple",
+            description: "Sentiment distribution across feedback"
         },
 
     ];

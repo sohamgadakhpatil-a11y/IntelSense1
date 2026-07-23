@@ -4,9 +4,9 @@ import {
     FaBrain,
     FaBars,
     FaTimes,
-    FaChartLine,
     FaSignInAlt,
     FaUserPlus,
+    FaSignOutAlt,
 } from "react-icons/fa";
 
 import {
@@ -19,10 +19,11 @@ import {
     NavLink,
 } from "react-router-dom";
 import "../../styles/navbar.css"
+import { useAuth } from "../../context/AuthContext";
 
 const Navbar = () => {
 
-
+    const { isAuthenticated, user, logout } = useAuth();
     const [open, setOpen] = useState(false);
 
 
@@ -250,64 +251,77 @@ const Navbar = () => {
                     gap-4
                     "
                 >
+                    {isAuthenticated ? (
+                        <>
+                            <span className="text-sm text-gray-300">
+                                {user?.name || user?.email}
+                            </span>
 
+                            <button
+                                onClick={logout}
+                                className="
+                                flex
+                                items-center
+                                gap-2
+                                px-5
+                                py-2.5
+                                rounded-xl
+                                border
+                                border-red-400/40
+                                text-red-300
+                                hover:bg-red-500/10
+                                transition
+                                "
+                            >
+                                <FaSignOutAlt />
+                                Logout
+                            </button>
+                        </>
+                    ) : (
+                        <>
+                            <Link
+                                to="/login"
+                                className="
+                                flex
+                                items-center
+                                gap-2
+                                px-5
+                                py-2.5
+                                rounded-xl
+                                border
+                                border-cyan-400/40
+                                text-cyan-400
+                                hover:bg-cyan-400/10
+                                transition
+                                "
+                            >
+                                <FaSignInAlt />
+                                Login
+                            </Link>
 
-                    <Link
-
-                        to="/login"
-
-                        className="
-                        flex
-                        items-center
-                        gap-2
-                        px-5
-                        py-2.5
-                        rounded-xl
-                        border
-                        border-cyan-400/40
-                        text-cyan-400
-                        hover:bg-cyan-400/10
-                        transition
-                        "
-
-                    >
-
-                        <FaSignInAlt />
-
-                        Login
-
-                    </Link>
-
-
-
-                    <Link
-
-                        to="/register"
-
-                        className="
-                        flex
-                        items-center
-                        gap-2
-                        px-5
-                        py-2.5
-                        rounded-xl
-                        bg-gradient-to-r
-                        from-cyan-400
-                        to-blue-500
-                        text-slate-950
-                        font-semibold
-                        hover:scale-105
-                        transition
-                        "
-
-                    >
-
-                        <FaUserPlus />
-
-                        Register
-
-                    </Link>
-
+                            <Link
+                                to="/register"
+                                className="
+                                flex
+                                items-center
+                                gap-2
+                                px-5
+                                py-2.5
+                                rounded-xl
+                                bg-gradient-to-r
+                                from-cyan-400
+                                to-blue-500
+                                text-slate-950
+                                font-semibold
+                                hover:scale-105
+                                transition
+                                "
+                            >
+                                <FaUserPlus />
+                                Register
+                            </Link>
+                        </>
+                    )}
 
                 </div>
 

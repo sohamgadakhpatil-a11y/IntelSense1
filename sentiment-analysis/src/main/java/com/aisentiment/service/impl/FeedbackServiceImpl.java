@@ -146,6 +146,11 @@ public class FeedbackServiceImpl implements FeedbackService {
         response.setSubmittedBy(
                 feedback.getUser().getFullName());
 
+        response.setCreatedAt(
+                feedback.getCreatedAt() != null
+                        ? feedback.getCreatedAt().toString()
+                        : null);
+
         return response;
 
     }

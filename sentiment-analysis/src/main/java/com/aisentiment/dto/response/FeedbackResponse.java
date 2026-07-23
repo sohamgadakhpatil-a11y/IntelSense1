@@ -18,6 +18,8 @@ public class FeedbackResponse {
 
     private String submittedBy;
 
+    private String createdAt;
+
     public FeedbackResponse() {
     }
 

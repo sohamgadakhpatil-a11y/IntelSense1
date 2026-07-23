@@ -9,6 +9,7 @@ import {
 // Layout
 
 import Layout from "../components/layout/Layout";
+import ProtectedRoute from "../components/routes/ProtectedRoute";
 
 
 // Public Pages
@@ -37,7 +38,7 @@ import Prediction from "../pages/Prediction/Prediction";
 import Profile from "../pages/Profile/Profile";
 
 import Admin from "../pages/Admin/Admin";
-
+import ComingSoon from "../pages/ComingSoon/ComingSoon";
 
 
 // 404 Page
@@ -129,32 +130,62 @@ const AppRoutes = () => {
 
                 <Route
                     path="/dashboard"
-                    element={<Dashboard />}
+                    element={
+                        <ProtectedRoute>
+                            <Dashboard />
+                        </ProtectedRoute>
+                    }
                 />
 
 
                 <Route
                     path="/analytics"
-                    element={<Analytics />}
+                    element={
+                        <ProtectedRoute>
+                            <Analytics />
+                        </ProtectedRoute>
+                    }
                 />
 
 
                 <Route
                     path="/history"
-                    element={<History />}
+                    element={
+                        <ProtectedRoute>
+                            <History />
+                        </ProtectedRoute>
+                    }
                 />
 
 
                 <Route
                     path="/profile"
-                    element={<Profile />}
+                    element={
+                        <ProtectedRoute>
+                            <Profile />
+                        </ProtectedRoute>
+                    }
                 />
 
 
                 <Route
                     path="/admin"
-                    element={<Admin />}
+                    element={
+                        <ProtectedRoute>
+                            <Admin />
+                        </ProtectedRoute>
+                    }
                 />
+
+                <Route path="/technology" element={<ComingSoon />} />
+                <Route path="/research" element={<ComingSoon />} />
+                <Route path="/contact" element={<ComingSoon />} />
+                <Route path="/docs" element={<ComingSoon />} />
+                <Route path="/ml" element={<ComingSoon />} />
+                <Route path="/nlp" element={<ComingSoon />} />
+                <Route path="/transformers" element={<ComingSoon />} />
+                <Route path="/api" element={<ComingSoon />} />
+                <Route path="/developer" element={<ComingSoon />} />
 
 
             </Route>

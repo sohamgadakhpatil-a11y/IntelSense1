@@ -1,0 +1,1547 @@
+/* =====================================================
+   IntelSense AI
+   AI Model Section CSS
+   Premium AI SaaS Theme
+===================================================== */
+
+
+/* ==========================================
+   AI MODEL SECTION
+========================================== */
+
+.ai-model-section{
+
+    position:relative;
+
+    padding:100px 8%;
+
+    background:
+
+            linear-gradient(
+                    180deg,
+                    #07152f,
+                    #020617
+            );
+
+    overflow:hidden;
+
+}
+
+
+
+/* Background Glow */
+
+.ai-model-section::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:500px;
+
+    height:500px;
+
+    top:50px;
+
+    right:-200px;
+
+
+    background:
+
+            radial-gradient(
+                    circle,
+                    rgba(34,211,238,.18),
+                    transparent 70%
+            );
+
+
+    filter:blur(40px);
+
+}
+
+
+
+/* ==========================================
+   CONTAINER
+========================================== */
+
+
+.ai-model-container{
+
+    position:relative;
+
+    max-width:1200px;
+
+    margin:auto;
+
+}
+
+
+
+/* ==========================================
+   HEADER
+========================================== */
+
+
+.ai-model-header{
+
+    text-align:center;
+
+    max-width:750px;
+
+    margin:0 auto 70px;
+
+}
+
+
+
+.ai-model-badge{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    padding:8px 18px;
+
+    border-radius:50px;
+
+
+    background:
+
+            rgba(34,211,238,.12);
+
+
+    border:
+
+            1px solid
+            rgba(34,211,238,.3);
+
+
+    color:#22d3ee;
+
+    font-size:14px;
+
+    font-weight:600;
+
+}
+
+
+
+.ai-model-title{
+
+    margin-top:25px;
+
+    font-size:48px;
+
+    font-weight:800;
+
+    line-height:1.2;
+
+    color:#f8fafc;
+
+}
+
+
+
+.ai-model-title span{
+
+    background:
+
+            linear-gradient(
+                    90deg,
+                    #22d3ee,
+                    #8b5cf6
+            );
+
+
+    -webkit-background-clip:text;
+
+    color:transparent;
+
+}
+
+
+
+.ai-model-description{
+
+    margin-top:20px;
+
+    color:#94a3b8;
+
+    font-size:17px;
+
+    line-height:1.8;
+
+}
+/* ==========================================
+   MODEL CONTENT AREA
+========================================== */
+
+.model-content{
+
+    display:grid;
+
+    grid-template-columns:
+
+    1fr 1fr;
+
+    gap:50px;
+
+    align-items:center;
+
+}
+
+
+/* ==========================================
+   MODEL INFO CARD
+========================================== */
+
+.model-info-card{
+
+    position:relative;
+
+    padding:35px;
+
+    border-radius:30px;
+
+    background:
+
+            rgba(15,23,42,.75);
+
+    backdrop-filter:blur(20px);
+
+    border:
+
+            1px solid rgba(255,255,255,.08);
+
+    box-shadow:
+
+            0 25px 60px rgba(0,0,0,.35);
+
+    overflow:hidden;
+
+}
+
+
+.model-info-card::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:250px;
+
+    height:250px;
+
+    top:-120px;
+
+    right:-120px;
+
+    background:
+
+            radial-gradient(
+                    circle,
+                    rgba(34,211,238,.25),
+                    transparent 70%
+            );
+
+}
+
+
+.model-info-card h3{
+
+    position:relative;
+
+    font-size:28px;
+
+    font-weight:700;
+
+    color:#f8fafc;
+
+    margin-bottom:15px;
+
+}
+
+
+.model-info-card p{
+
+    position:relative;
+
+    color:#94a3b8;
+
+    line-height:1.8;
+
+    font-size:16px;
+
+}
+
+
+
+/* ==========================================
+   MODEL FEATURES LIST
+========================================== */
+
+.model-feature-list{
+
+    margin-top:30px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:18px;
+
+}
+
+
+
+.model-feature-item{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:15px;
+
+    padding:15px 18px;
+
+    border-radius:18px;
+
+    background:
+
+            rgba(255,255,255,.04);
+
+    border:
+
+            1px solid rgba(255,255,255,.06);
+
+    transition:.3s ease;
+
+}
+
+
+
+.model-feature-item:hover{
+
+    transform:translateX(8px);
+
+    border-color:
+
+            rgba(34,211,238,.35);
+
+    background:
+
+            rgba(34,211,238,.08);
+
+}
+
+
+
+.model-feature-icon{
+
+    width:45px;
+
+    height:45px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    border-radius:14px;
+
+    background:
+
+            linear-gradient(
+                    135deg,
+                    #22d3ee,
+                    #6366f1
+            );
+
+    color:#020617;
+
+    font-size:20px;
+
+}
+
+
+
+.model-feature-text{
+
+    color:#e2e8f0;
+
+    font-size:15px;
+
+    font-weight:500;
+
+}
+
+
+
+/* ==========================================
+   AI MODEL VISUAL PANEL
+========================================== */
+
+.model-visual{
+
+    position:relative;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
+
+
+.ai-model-box{
+
+    width:100%;
+
+    max-width:480px;
+
+    padding:35px;
+
+    border-radius:35px;
+
+    background:
+
+            linear-gradient(
+                    145deg,
+                    rgba(30,41,59,.85),
+                    rgba(15,23,42,.95)
+            );
+
+    border:
+
+            1px solid rgba(255,255,255,.08);
+
+    box-shadow:
+
+            0 30px 90px rgba(0,0,0,.5);
+
+}
+
+
+
+/* ==========================================
+   AI BRAIN HEADER
+========================================== */
+
+.ai-model-header{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:15px;
+
+    margin-bottom:30px;
+
+}
+
+
+.ai-model-icon{
+
+    width:60px;
+
+    height:60px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    border-radius:20px;
+
+    background:
+
+            linear-gradient(
+                    135deg,
+                    #22d3ee,
+                    #a855f7
+            );
+
+    color:white;
+
+    font-size:28px;
+
+}
+
+
+
+.ai-model-title{
+
+    color:#f8fafc;
+
+    font-size:22px;
+
+    font-weight:700;
+
+}
+
+
+
+/* ==========================================
+   MODEL STATS
+========================================== */
+
+.model-stats{
+
+    display:grid;
+
+    grid-template-columns:
+
+    repeat(2,1fr);
+
+    gap:20px;
+
+}
+
+
+
+.model-stat-card{
+
+    padding:20px;
+
+    border-radius:20px;
+
+    background:
+
+            rgba(255,255,255,.05);
+
+    border:
+
+            1px solid rgba(255,255,255,.08);
+
+}
+
+
+
+.model-stat-value{
+
+    font-size:28px;
+
+    font-weight:800;
+
+    color:#22d3ee;
+
+}
+
+
+
+.model-stat-label{
+
+    margin-top:8px;
+
+    color:#94a3b8;
+
+    font-size:14px;
+
+}
+
+
+
+/* ==========================================
+   PROGRESS BARS
+========================================== */
+
+.model-progress{
+
+    margin-top:30px;
+
+}
+
+
+
+.progress-item{
+
+    margin-bottom:20px;
+
+}
+
+
+.progress-top{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    margin-bottom:10px;
+
+}
+
+
+.progress-name{
+
+    color:#e2e8f0;
+
+    font-size:14px;
+
+}
+
+
+.progress-value{
+
+    color:#22d3ee;
+
+    font-weight:600;
+
+}
+
+
+
+.progress-line{
+
+    width:100%;
+
+    height:10px;
+
+    border-radius:20px;
+
+    background:
+
+            rgba(255,255,255,.08);
+
+    overflow:hidden;
+
+}
+
+
+
+.progress-fill{
+
+    height:100%;
+
+    border-radius:20px;
+
+    background:
+
+            linear-gradient(
+                    90deg,
+                    #22d3ee,
+                    #8b5cf6
+            );
+
+}
+
+
+
+/* ==========================================
+   RESPONSIVE DESIGN
+========================================== */
+
+
+@media(max-width:1024px){
+
+    .model-content{
+
+        grid-template-columns:
+
+        1fr;
+
+        gap:40px;
+
+    }
+
+
+}
+
+
+
+@media(max-width:640px){
+
+
+    .model-section{
+
+        padding:70px 5%;
+
+    }
+
+
+    .model-info-card{
+
+        padding:25px;
+
+    }
+
+
+    .model-stats{
+
+        grid-template-columns:
+
+        1fr;
+
+    }
+
+
+    .ai-model-box{
+
+        padding:25px;
+
+    }
+
+
+}
+/* ==========================================
+   AI MODEL CONTENT
+========================================== */
+
+
+.ai-model-container{
+
+    max-width:1200px;
+
+    margin:auto;
+
+    position:relative;
+
+    z-index:2;
+
+}
+
+
+
+/* ==========================================
+   AI MODEL HEADER
+========================================== */
+
+
+.ai-model-header{
+
+    text-align:center;
+
+    max-width:750px;
+
+    margin:0 auto 70px;
+
+}
+
+
+
+.ai-model-header h2{
+
+    font-size:46px;
+
+    font-weight:700;
+
+    color:#f8fafc;
+
+    margin-bottom:20px;
+
+}
+
+
+
+.ai-model-header h2 span{
+
+    background:
+
+            linear-gradient(
+                    90deg,
+                    #22d3ee,
+                    #a855f7
+            );
+
+    -webkit-background-clip:text;
+
+    -webkit-text-fill-color:transparent;
+
+}
+
+
+
+.ai-model-header p{
+
+    color:#94a3b8;
+
+    font-size:18px;
+
+    line-height:1.8;
+
+}
+
+
+
+
+/* ==========================================
+   AI MODEL GRID
+========================================== */
+
+
+.ai-model-grid{
+
+    display:grid;
+
+    grid-template-columns:
+
+    repeat(
+        2,
+        1fr
+    );
+
+    gap:35px;
+
+    align-items:center;
+
+}
+
+
+
+/* ==========================================
+   MODEL CARD
+========================================== */
+
+
+.ai-model-card{
+
+    position:relative;
+
+    padding:35px;
+
+    border-radius:30px;
+
+
+    background:
+
+            rgba(
+                    15,
+                    23,
+                    42,
+                    .75
+            );
+
+
+    backdrop-filter:blur(20px);
+
+
+    border:
+
+            1px solid
+            rgba(
+                    255,
+                    255,
+                    255,
+                    .08
+            );
+
+
+    box-shadow:
+
+            0 25px 70px
+            rgba(
+                    0,
+                    0,
+                    0,
+                    .35
+            );
+
+
+    transition:.35s ease;
+
+}
+
+
+
+.ai-model-card:hover{
+
+    transform:translateY(-10px);
+
+
+    border-color:
+
+            rgba(
+                    34,
+                    211,
+                    238,
+                    .35
+            );
+
+
+    box-shadow:
+
+            0 35px 90px
+            rgba(
+                    34,
+                    211,
+                    238,
+                    .15
+            );
+
+}
+
+
+
+/* ==========================================
+   MODEL ICON
+========================================== */
+
+
+.model-icon{
+
+    width:70px;
+
+    height:70px;
+
+    border-radius:22px;
+
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+
+    font-size:32px;
+
+
+    background:
+
+            linear-gradient(
+                    135deg,
+                    #22d3ee,
+                    #a855f7
+            );
+
+
+    color:white;
+
+
+    margin-bottom:25px;
+
+}
+
+
+
+
+/* ==========================================
+   MODEL CARD TEXT
+========================================== */
+
+
+.ai-model-card h3{
+
+    font-size:25px;
+
+    color:#f8fafc;
+
+    margin-bottom:15px;
+
+}
+
+
+
+.ai-model-card p{
+
+    color:#94a3b8;
+
+    line-height:1.8;
+
+    font-size:15px;
+
+}
+
+
+
+/* ==========================================
+   MODEL FEATURES LIST
+========================================== */
+
+
+.model-features{
+
+    margin-top:25px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:15px;
+
+}
+
+
+
+.model-feature-item{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    color:#cbd5e1;
+
+    font-size:15px;
+
+}
+
+
+
+.model-feature-item svg{
+
+    color:#22d3ee;
+
+    font-size:18px;
+
+}
+
+
+
+/* ==========================================
+   MODEL VISUAL PANEL
+========================================== */
+
+
+.model-visual{
+
+    position:relative;
+
+    min-height:420px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
+
+
+
+.model-circle{
+
+    width:320px;
+
+    height:320px;
+
+    border-radius:50%;
+
+
+    background:
+
+            radial-gradient(
+                    circle,
+                    rgba(34,211,238,.35),
+                    transparent 65%
+            );
+
+
+    position:absolute;
+
+    animation:
+
+            pulseGlow 4s infinite;
+
+}
+
+
+
+
+.model-brain{
+
+    width:230px;
+
+    height:230px;
+
+    border-radius:35px;
+
+
+    background:
+
+            rgba(
+                    15,
+                    23,
+                    42,
+                    .85
+            );
+
+
+    backdrop-filter:blur(25px);
+
+
+    border:
+
+            1px solid
+            rgba(
+                    255,
+                    255,
+                    255,
+                    .1
+            );
+
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+
+    font-size:90px;
+
+    color:#22d3ee;
+
+
+    box-shadow:
+
+            0 30px 80px
+            rgba(
+                    0,
+                    0,
+                    0,
+                    .45
+            );
+
+}
+
+
+
+
+/* ==========================================
+   ANIMATION
+========================================== */
+
+
+@keyframes pulseGlow{
+
+
+    0%{
+
+        transform:scale(1);
+
+        opacity:.7;
+
+    }
+
+
+    50%{
+
+        transform:scale(1.15);
+
+        opacity:1;
+
+    }
+
+
+    100%{
+
+        transform:scale(1);
+
+        opacity:.7;
+
+    }
+
+}
+/* ==========================================
+   MODEL ARCHITECTURE GRID
+========================================== */
+
+.model-architecture{
+
+    display:grid;
+
+    grid-template-columns:
+
+    repeat(3,1fr);
+
+    gap:25px;
+
+    margin-top:40px;
+
+}
+
+
+
+.architecture-card{
+
+    position:relative;
+
+    padding:25px;
+
+    border-radius:22px;
+
+    background:
+
+            rgba(15,23,42,.65);
+
+    border:
+
+            1px solid rgba(255,255,255,.08);
+
+    backdrop-filter:
+
+            blur(18px);
+
+    transition:
+
+            .35s ease;
+
+}
+
+
+
+.architecture-card:hover{
+
+    transform:
+
+            translateY(-8px);
+
+    border-color:
+
+            rgba(34,211,238,.45);
+
+    box-shadow:
+
+            0 20px 45px rgba(0,0,0,.35);
+
+}
+
+
+
+/* Card Icon */
+
+.architecture-icon{
+
+    width:55px;
+
+    height:55px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    border-radius:18px;
+
+    margin-bottom:18px;
+
+    background:
+
+            linear-gradient(
+                    135deg,
+                    #22d3ee,
+                    #6366f1
+            );
+
+    color:white;
+
+    font-size:24px;
+
+}
+
+
+
+.architecture-card h4{
+
+    font-size:18px;
+
+    color:#f8fafc;
+
+    margin-bottom:10px;
+
+}
+
+
+
+.architecture-card p{
+
+    font-size:14px;
+
+    line-height:1.7;
+
+    color:#94a3b8;
+
+}
+
+
+
+/* ==========================================
+   MODEL PERFORMANCE SECTION
+========================================== */
+
+.model-performance{
+
+    margin-top:70px;
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:30px;
+
+    flex-wrap:wrap;
+
+}
+
+
+
+.performance-box{
+
+    min-width:200px;
+
+    padding:30px;
+
+    text-align:center;
+
+    border-radius:24px;
+
+    background:
+
+            rgba(15,23,42,.75);
+
+    border:
+
+            1px solid rgba(255,255,255,.08);
+
+    backdrop-filter:
+
+            blur(20px);
+
+}
+
+
+
+.performance-value{
+
+    font-size:42px;
+
+    font-weight:800;
+
+    background:
+
+            linear-gradient(
+                    90deg,
+                    #22d3ee,
+                    #a855f7
+            );
+
+    -webkit-background-clip:
+
+            text;
+
+    -webkit-text-fill-color:
+
+            transparent;
+
+}
+
+
+
+.performance-label{
+
+    margin-top:10px;
+
+    color:#94a3b8;
+
+    font-size:15px;
+
+}
+
+
+
+/* ==========================================
+   MODEL BADGE
+========================================== */
+
+.model-badge{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:8px;
+
+    padding:8px 18px;
+
+    border-radius:50px;
+
+    background:
+
+            rgba(34,211,238,.12);
+
+    border:
+
+            1px solid rgba(34,211,238,.3);
+
+    color:#22d3ee;
+
+    font-size:14px;
+
+    font-weight:600;
+
+}
+
+
+
+.model-badge span{
+
+    width:8px;
+
+    height:8px;
+
+    border-radius:50%;
+
+    background:#22d3ee;
+
+    animation:
+
+            pulse 2s infinite;
+
+}
+
+
+
+@keyframes pulse{
+
+    0%{
+
+        opacity:.4;
+
+        transform:scale(.9);
+
+    }
+
+
+    50%{
+
+        opacity:1;
+
+        transform:scale(1.2);
+
+    }
+
+
+    100%{
+
+        opacity:.4;
+
+        transform:scale(.9);
+
+    }
+
+}
+
+
+
+/* ==========================================
+   RESPONSIVE DESIGN
+========================================== */
+
+
+@media(max-width:1100px){
+
+
+    .model-content{
+
+        grid-template-columns:
+
+        1fr;
+
+    }
+
+
+
+    .architecture-card{
+
+        padding:22px;
+
+    }
+
+
+}
+
+
+
+@media(max-width:768px){
+
+
+    .ai-model-section{
+
+        padding:
+
+                70px 5%;
+
+    }
+
+
+
+    .model-title{
+
+        font-size:32px;
+
+    }
+
+
+
+    .model-description{
+
+        font-size:15px;
+
+    }
+
+
+
+    .model-architecture{
+
+        grid-template-columns:
+
+        1fr;
+
+    }
+
+
+
+    .model-performance{
+
+        gap:20px;
+
+    }
+
+
+
+    .performance-box{
+
+        width:100%;
+
+    }
+
+}
+
+
+
+@media(max-width:480px){
+
+
+    .model-title{
+
+        font-size:26px;
+
+    }
+
+
+
+    .model-info-card{
+
+        padding:25px;
+
+    }
+
+
+
+    .performance-value{
+
+        font-size:34px;
+
+    }
+
+}

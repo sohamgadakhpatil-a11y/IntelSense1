@@ -1,0 +1,640 @@
+/* ==========================================
+   INTELSENSE AI ANIMATIONS
+========================================== */
+
+/* Float */
+
+@keyframes float {
+
+    0%{
+        transform:translateY(0px);
+    }
+
+    50%{
+        transform:translateY(-15px);
+    }
+
+    100%{
+        transform:translateY(0px);
+    }
+
+}
+
+.animate-float{
+
+    animation:float 6s ease-in-out infinite;
+
+}
+
+/* Float Slow */
+
+@keyframes floatSlow{
+
+    0%{
+        transform:translateY(0px);
+    }
+
+    50%{
+        transform:translateY(-30px);
+    }
+
+    100%{
+        transform:translateY(0px);
+    }
+
+}
+
+.animate-float-slow{
+
+    animation:floatSlow 10s ease-in-out infinite;
+
+}
+
+/* Float Fast */
+
+@keyframes floatFast{
+
+    0%{
+        transform:translateY(0px);
+    }
+
+    50%{
+        transform:translateY(-8px);
+    }
+
+    100%{
+        transform:translateY(0px);
+    }
+
+}
+
+.animate-float-fast{
+
+    animation:floatFast 3s ease-in-out infinite;
+
+}
+
+/* Pulse */
+
+@keyframes pulseGlow{
+
+    0%{
+
+        box-shadow:0 0 0 rgba(34,211,238,0);
+
+    }
+
+    50%{
+
+        box-shadow:0 0 40px rgba(34,211,238,.45);
+
+    }
+
+    100%{
+
+        box-shadow:0 0 0 rgba(34,211,238,0);
+
+    }
+
+}
+
+.animate-pulse-glow{
+
+    animation:pulseGlow 3s infinite;
+
+}
+
+/* Scale */
+
+@keyframes scale{
+
+    0%{
+
+        transform:scale(1);
+
+    }
+
+    50%{
+
+        transform:scale(1.05);
+
+    }
+
+    100%{
+
+        transform:scale(1);
+
+    }
+
+}
+
+.animate-scale{
+
+    animation:scale 5s infinite;
+
+}
+/* ==========================================
+   FADE ANIMATIONS
+========================================== */
+
+@keyframes fadeIn {
+
+    from {
+
+        opacity: 0;
+
+    }
+
+    to {
+
+        opacity: 1;
+
+    }
+
+}
+
+.animate-fade-in {
+
+    animation: fadeIn .8s ease forwards;
+
+}
+
+/* Fade Up */
+
+@keyframes fadeUp {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(50px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+
+    }
+
+}
+
+.animate-fade-up {
+
+    animation: fadeUp .8s ease forwards;
+
+}
+
+/* Fade Down */
+
+@keyframes fadeDown {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(-50px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+
+    }
+
+}
+
+.animate-fade-down {
+
+    animation: fadeDown .8s ease forwards;
+
+}
+
+/* Fade Left */
+
+@keyframes fadeLeft {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateX(-60px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateX(0);
+
+    }
+
+}
+
+.animate-fade-left {
+
+    animation: fadeLeft .8s ease forwards;
+
+}
+
+/* Fade Right */
+
+@keyframes fadeRight {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateX(60px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateX(0);
+
+    }
+
+}
+
+.animate-fade-right {
+
+    animation: fadeRight .8s ease forwards;
+
+}
+
+/* ==========================================
+   ZOOM ANIMATIONS
+========================================== */
+
+@keyframes zoomIn {
+
+    from {
+
+        opacity: 0;
+
+        transform: scale(.8);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: scale(1);
+
+    }
+
+}
+
+.animate-zoom-in {
+
+    animation: zoomIn .7s ease forwards;
+
+}
+
+@keyframes zoomOut {
+
+    from {
+
+        transform: scale(1.1);
+
+    }
+
+    to {
+
+        transform: scale(1);
+
+    }
+
+}
+
+.animate-zoom-out {
+
+    animation: zoomOut .6s ease forwards;
+
+}
+
+/* ==========================================
+   ROTATION
+========================================== */
+
+@keyframes rotate360 {
+
+    from {
+
+        transform: rotate(0deg);
+
+    }
+
+    to {
+
+        transform: rotate(360deg);
+
+    }
+
+}
+
+.animate-rotate {
+
+    animation: rotate360 20s linear infinite;
+
+}
+
+/* ==========================================
+   BOUNCE
+========================================== */
+
+@keyframes bounceSoft {
+
+    0%,100% {
+
+        transform: translateY(0);
+
+    }
+
+    50% {
+
+        transform: translateY(-12px);
+
+    }
+
+}
+
+.animate-bounce-soft {
+
+    animation: bounceSoft 3s infinite;
+
+}
+/* ==========================================
+   BLOB ANIMATION
+========================================== */
+
+@keyframes blob {
+
+    0%{
+        transform:translate(0px,0px) scale(1);
+    }
+
+    33%{
+        transform:translate(30px,-40px) scale(1.08);
+    }
+
+    66%{
+        transform:translate(-20px,20px) scale(.95);
+    }
+
+    100%{
+        transform:translate(0px,0px) scale(1);
+    }
+
+}
+
+.animate-blob{
+
+    animation:blob 12s ease-in-out infinite;
+
+}
+
+/* ==========================================
+   GRADIENT ANIMATION
+========================================== */
+
+@keyframes gradientMove{
+
+    0%{
+        background-position:0% 50%;
+    }
+
+    50%{
+        background-position:100% 50%;
+    }
+
+    100%{
+        background-position:0% 50%;
+    }
+
+}
+
+.animate-gradient{
+
+    background-size:300% 300%;
+
+    animation:gradientMove 8s ease infinite;
+
+}
+
+/* ==========================================
+   SHINE EFFECT
+========================================== */
+
+@keyframes shine{
+
+    from{
+
+        transform:translateX(-120%) skewX(-20deg);
+
+    }
+
+    to{
+
+        transform:translateX(220%) skewX(-20deg);
+
+    }
+
+}
+
+.animate-shine{
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+.animate-shine::after{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    width:60px;
+
+    background:linear-gradient(
+            90deg,
+            transparent,
+            rgba(255,255,255,.35),
+            transparent
+    );
+
+    animation:shine 3s linear infinite;
+
+}
+
+/* ==========================================
+   LOADING SPINNER
+========================================== */
+
+@keyframes spin{
+
+    from{
+        transform:rotate(0deg);
+    }
+
+    to{
+        transform:rotate(360deg);
+    }
+
+}
+
+.animate-spin-slow{
+
+    animation:spin 2s linear infinite;
+
+}
+
+/* ==========================================
+   WAVE
+========================================== */
+
+@keyframes wave{
+
+    0%{
+        transform:rotate(0deg);
+    }
+
+    15%{
+        transform:rotate(15deg);
+    }
+
+    30%{
+        transform:rotate(-10deg);
+    }
+
+    45%{
+        transform:rotate(12deg);
+    }
+
+    60%{
+        transform:rotate(-6deg);
+    }
+
+    75%{
+        transform:rotate(4deg);
+    }
+
+    100%{
+        transform:rotate(0deg);
+    }
+
+}
+
+.animate-wave{
+
+    display:inline-block;
+
+    transform-origin:70% 70%;
+
+    animation:wave 2s infinite;
+
+}
+
+/* ==========================================
+   TYPING CURSOR
+========================================== */
+
+@keyframes blink{
+
+    50%{
+        opacity:0;
+    }
+
+}
+
+.animate-cursor::after{
+
+    content:"|";
+
+    margin-left:2px;
+
+    animation:blink .8s infinite;
+
+}
+
+/* ==========================================
+   HOVER UTILITIES
+========================================== */
+
+.hover-lift{
+
+    transition:transform .35s ease;
+
+}
+
+.hover-lift:hover{
+
+    transform:translateY(-8px);
+
+}
+
+.hover-scale{
+
+    transition:transform .35s ease;
+
+}
+
+.hover-scale:hover{
+
+    transform:scale(1.05);
+
+}
+
+.hover-rotate{
+
+    transition:transform .35s ease;
+
+}
+
+.hover-rotate:hover{
+
+    transform:rotate(5deg);
+
+}
+
+/* ==========================================
+   ANIMATION DELAYS
+========================================== */
+
+.delay-100{
+    animation-delay:.1s;
+}
+
+.delay-200{
+    animation-delay:.2s;
+}
+
+.delay-300{
+    animation-delay:.3s;
+}
+
+.delay-400{
+    animation-delay:.4s;
+}
+
+.delay-500{
+    animation-delay:.5s;
+}
+
+/* ==========================================
+   END OF ANIMATIONS
+========================================== */

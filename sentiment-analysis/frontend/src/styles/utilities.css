@@ -1,0 +1,620 @@
+/* ==========================================
+   INTELSENSE AI UTILITIES
+========================================== */
+
+/* ==========================================
+   CONTAINER
+========================================== */
+
+.container{
+    width:100%;
+    max-width:1280px;
+    margin:0 auto;
+    padding:0 24px;
+}
+
+.container-sm{
+    max-width:960px;
+    margin:auto;
+}
+
+.container-lg{
+    max-width:1440px;
+    margin:auto;
+}
+
+/* ==========================================
+   SECTION
+========================================== */
+
+.section{
+    padding:120px 0;
+}
+
+.section-sm{
+    padding:80px 0;
+}
+
+.section-lg{
+    padding:160px 0;
+}
+
+/* ==========================================
+   FLEX
+========================================== */
+
+.flex-center{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.flex-between{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+
+.flex-column{
+    display:flex;
+    flex-direction:column;
+}
+
+.flex-wrap{
+    flex-wrap:wrap;
+}
+
+.gap-1{gap:8px;}
+.gap-2{gap:16px;}
+.gap-3{gap:24px;}
+.gap-4{gap:32px;}
+.gap-5{gap:48px;}
+
+/* ==========================================
+   GRID
+========================================== */
+
+.grid{
+    display:grid;
+}
+
+.grid-2{
+    grid-template-columns:repeat(2,1fr);
+}
+
+.grid-3{
+    grid-template-columns:repeat(3,1fr);
+}
+
+.grid-4{
+    grid-template-columns:repeat(4,1fr);
+}
+
+.grid-auto{
+    grid-template-columns:
+    repeat(auto-fit,minmax(320px,1fr));
+}
+
+.grid-gap{
+    gap:30px;
+}
+
+/* ==========================================
+   TEXT
+========================================== */
+
+.text-center{
+    text-align:center;
+}
+
+.text-left{
+    text-align:left;
+}
+
+.text-right{
+    text-align:right;
+}
+
+.text-white{
+    color:white;
+}
+
+.text-muted{
+    color:#94a3b8;
+}
+
+.text-primary{
+    color:#22d3ee;
+}
+
+.text-gradient{
+
+    background:linear-gradient(
+            90deg,
+            #22d3ee,
+            #3b82f6,
+            #8b5cf6);
+
+    -webkit-background-clip:text;
+
+    -webkit-text-fill-color:transparent;
+
+    background-clip:text;
+
+}
+/* ==========================================
+   GLASSMORPHISM
+========================================== */
+
+.glass{
+
+    background:rgba(255,255,255,.05);
+
+    backdrop-filter:blur(18px);
+
+    -webkit-backdrop-filter:blur(18px);
+
+    border:1px solid rgba(255,255,255,.08);
+
+    box-shadow:0 15px 35px rgba(0,0,0,.25);
+
+}
+
+.glass-dark{
+
+    background:rgba(15,23,42,.82);
+
+    backdrop-filter:blur(22px);
+
+    border:1px solid rgba(255,255,255,.06);
+
+}
+
+.glass-light{
+
+    background:rgba(255,255,255,.08);
+
+    backdrop-filter:blur(15px);
+
+}
+
+/* ==========================================
+   AI CARDS
+========================================== */
+
+.ai-card{
+
+    background:rgba(255,255,255,.05);
+
+    border:1px solid rgba(255,255,255,.08);
+
+    border-radius:24px;
+
+    padding:32px;
+
+    transition:.35s ease;
+
+    overflow:hidden;
+
+    position:relative;
+
+}
+
+.ai-card:hover{
+
+    transform:translateY(-10px);
+
+    border-color:rgba(34,211,238,.3);
+
+    box-shadow:0 20px 50px rgba(0,0,0,.35);
+
+}
+
+.ai-card::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    background:linear-gradient(
+            135deg,
+            rgba(34,211,238,.08),
+            transparent 60%
+    );
+
+    opacity:0;
+
+    transition:.35s;
+
+}
+
+.ai-card:hover::before{
+
+    opacity:1;
+
+}
+
+/* ==========================================
+   GLOW SHADOWS
+========================================== */
+
+.shadow-sm{
+
+    box-shadow:0 8px 18px rgba(0,0,0,.18);
+
+}
+
+.shadow-md{
+
+    box-shadow:0 15px 35px rgba(0,0,0,.28);
+
+}
+
+.shadow-lg{
+
+    box-shadow:0 25px 60px rgba(0,0,0,.35);
+
+}
+
+.shadow-glow{
+
+    box-shadow:0 0 40px rgba(34,211,238,.30);
+
+}
+
+.shadow-purple{
+
+    box-shadow:0 0 45px rgba(139,92,246,.28);
+
+}
+
+/* ==========================================
+   BADGES
+========================================== */
+
+.badge{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    padding:8px 18px;
+
+    border-radius:999px;
+
+    font-size:.85rem;
+
+    font-weight:600;
+
+}
+
+.badge-primary{
+
+    background:rgba(6,182,212,.15);
+
+    color:#67e8f9;
+
+    border:1px solid rgba(6,182,212,.30);
+
+}
+
+.badge-success{
+
+    background:rgba(34,197,94,.15);
+
+    color:#4ade80;
+
+    border:1px solid rgba(34,197,94,.30);
+
+}
+
+.badge-warning{
+
+    background:rgba(245,158,11,.15);
+
+    color:#fbbf24;
+
+    border:1px solid rgba(245,158,11,.30);
+
+}
+
+/* ==========================================
+   BACKGROUND UTILITIES
+========================================== */
+
+.bg-grid{
+
+    background-image:
+            linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),
+            linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
+
+    background-size:40px 40px;
+
+}
+
+.bg-gradient{
+
+    background:linear-gradient(
+            135deg,
+            #020617,
+            #0f172a,
+            #111827);
+
+}
+
+.bg-primary{
+
+    background:#020617;
+
+}
+
+.bg-secondary{
+
+    background:#0f172a;
+
+}
+
+/* ==========================================
+   BLUR BACKGROUNDS
+========================================== */
+
+.blur-circle{
+
+    position:absolute;
+
+    width:420px;
+
+    height:420px;
+
+    border-radius:50%;
+
+    background:rgba(34,211,238,.12);
+
+    filter:blur(120px);
+
+}
+
+.blur-purple{
+
+    position:absolute;
+
+    width:420px;
+
+    height:420px;
+
+    border-radius:50%;
+
+    background:rgba(139,92,246,.12);
+
+    filter:blur(120px);
+
+}
+
+/* ==========================================
+   BORDERS
+========================================== */
+
+.border-gradient{
+
+    border:1px solid rgba(34,211,238,.25);
+
+}
+
+.border-light{
+
+    border:1px solid rgba(255,255,255,.08);
+
+}
+
+.border-none{
+
+    border:none;
+
+}
+/* ==========================================
+   SPACING UTILITIES
+========================================== */
+
+.mt-1 { margin-top: 8px; }
+.mt-2 { margin-top: 16px; }
+.mt-3 { margin-top: 24px; }
+.mt-4 { margin-top: 32px; }
+.mt-5 { margin-top: 48px; }
+.mt-6 { margin-top: 64px; }
+
+.mb-1 { margin-bottom: 8px; }
+.mb-2 { margin-bottom: 16px; }
+.mb-3 { margin-bottom: 24px; }
+.mb-4 { margin-bottom: 32px; }
+.mb-5 { margin-bottom: 48px; }
+.mb-6 { margin-bottom: 64px; }
+
+.p-1 { padding: 8px; }
+.p-2 { padding: 16px; }
+.p-3 { padding: 24px; }
+.p-4 { padding: 32px; }
+.p-5 { padding: 48px; }
+
+/* ==========================================
+   BORDER RADIUS
+========================================== */
+
+.rounded-sm {
+    border-radius: 8px;
+}
+
+.rounded-md {
+    border-radius: 16px;
+}
+
+.rounded-lg {
+    border-radius: 24px;
+}
+
+.rounded-xl {
+    border-radius: 32px;
+}
+
+.rounded-full {
+    border-radius: 999px;
+}
+
+/* ==========================================
+   WIDTH
+========================================== */
+
+.w-full {
+    width: 100%;
+}
+
+.h-full {
+    height: 100%;
+}
+
+.max-w-sm {
+    max-width: 480px;
+}
+
+.max-w-md {
+    max-width: 720px;
+}
+
+.max-w-lg {
+    max-width: 960px;
+}
+
+.max-w-xl {
+    max-width: 1280px;
+}
+
+/* ==========================================
+   POSITION
+========================================== */
+
+.relative {
+    position: relative;
+}
+
+.absolute {
+    position: absolute;
+}
+
+.fixed {
+    position: fixed;
+}
+
+.overflow-hidden {
+    overflow: hidden;
+}
+
+.z-10 {
+    z-index: 10;
+}
+
+.z-20 {
+    z-index: 20;
+}
+
+.z-50 {
+    z-index: 50;
+}
+
+/* ==========================================
+   CURSOR
+========================================== */
+
+.cursor-pointer {
+    cursor: pointer;
+}
+
+/* ==========================================
+   TRANSITIONS
+========================================== */
+
+.transition {
+    transition: all .35s ease;
+}
+
+.transition-fast {
+    transition: all .2s ease;
+}
+
+.transition-slow {
+    transition: all .6s ease;
+}
+
+/* ==========================================
+   OPACITY
+========================================== */
+
+.opacity-0 {
+    opacity: 0;
+}
+
+.opacity-50 {
+    opacity: .5;
+}
+
+.opacity-75 {
+    opacity: .75;
+}
+
+.opacity-100 {
+    opacity: 1;
+}
+
+/* ==========================================
+   RESPONSIVE HELPERS
+========================================== */
+
+.hide-mobile {
+    display: block;
+}
+
+.show-mobile {
+    display: none;
+}
+
+@media (max-width:768px){
+
+    .hide-mobile{
+
+        display:none;
+
+    }
+
+    .show-mobile{
+
+        display:block;
+
+    }
+
+    .grid-2,
+    .grid-3,
+    .grid-4{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .section{
+
+        padding:80px 0;
+
+    }
+
+    .container{
+
+        padding:0 18px;
+
+    }
+
+}
+
+/* ==========================================
+   END OF UTILITIES
+========================================== */

@@ -1,0 +1,452 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===========================================
+   ROOT VARIABLES
+=========================================== */
+
+:root {
+    --primary: #06b6d4;
+    --secondary: #3b82f6;
+    --accent: #8b5cf6;
+    --success: #22c55e;
+    --warning: #f59e0b;
+    --danger: #ef4444;
+
+    --bg-primary: #020617;
+    --bg-secondary: #0f172a;
+    --bg-card: rgba(15, 23, 42, 0.7);
+
+    --text-primary: #ffffff;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+
+    --border: rgba(255,255,255,0.08);
+}
+
+/* ===========================================
+   RESET
+=========================================== */
+
+*,
+*::before,
+*::after{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:"Inter",sans-serif;
+    background:var(--bg-primary);
+    color:var(--text-primary);
+    overflow-x:hidden;
+    min-height:100vh;
+}
+
+#root{
+    min-height:100vh;
+}
+
+a{
+    text-decoration:none;
+    color:inherit;
+}
+
+button{
+    cursor:pointer;
+    border:none;
+    outline:none;
+    background:none;
+}
+
+img{
+    max-width:100%;
+    display:block;
+}
+
+ul{
+    list-style:none;
+}
+
+/* ===========================================
+   SCROLLBAR
+=========================================== */
+
+::-webkit-scrollbar{
+    width:10px;
+}
+
+::-webkit-scrollbar-track{
+    background:#08111f;
+}
+
+::-webkit-scrollbar-thumb{
+    background:linear-gradient(
+            180deg,
+            #06b6d4,
+            #3b82f6
+    );
+    border-radius:50px;
+}
+
+::-webkit-scrollbar-thumb:hover{
+    background:#06b6d4;
+}
+/* ===========================================
+   BACKGROUND
+=========================================== */
+
+body{
+    background:
+            radial-gradient(circle at top left,#0f3d66 0%,transparent 35%),
+            radial-gradient(circle at top right,#162456 0%,transparent 35%),
+            radial-gradient(circle at bottom,#08111f 0%,transparent 60%),
+            #020617;
+}
+
+/* ===========================================
+   GLASS EFFECT
+=========================================== */
+
+.glass{
+    background:rgba(255,255,255,.05);
+    backdrop-filter:blur(18px);
+    -webkit-backdrop-filter:blur(18px);
+    border:1px solid rgba(255,255,255,.08);
+    box-shadow:
+            0 10px 40px rgba(0,0,0,.35);
+}
+
+.glass-dark{
+    background:rgba(15,23,42,.75);
+    backdrop-filter:blur(20px);
+    border:1px solid rgba(255,255,255,.05);
+}
+
+/* ===========================================
+   GRADIENT TEXT
+=========================================== */
+
+.gradient-text{
+    background:linear-gradient(
+            90deg,
+            #22d3ee,
+            #3b82f6,
+            #8b5cf6
+    );
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    background-clip:text;
+}
+
+/* ===========================================
+   GLOW EFFECTS
+=========================================== */
+
+.glow{
+    box-shadow:
+            0 0 25px rgba(34,211,238,.25);
+}
+
+.glow-lg{
+    box-shadow:
+            0 0 60px rgba(59,130,246,.25);
+}
+
+.hero-glow{
+    position:absolute;
+    width:650px;
+    height:650px;
+    border-radius:50%;
+    background:
+            radial-gradient(circle,
+            rgba(34,211,238,.12),
+            transparent 70%);
+    filter:blur(90px);
+}
+
+/* ===========================================
+   BUTTONS
+=========================================== */
+
+.btn-primary{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:.75rem;
+
+    padding:.9rem 1.8rem;
+
+    border-radius:999px;
+
+    background:
+            linear-gradient(
+                    90deg,
+                    #06b6d4,
+                    #3b82f6);
+
+    color:white;
+
+    font-weight:700;
+
+    transition:.35s;
+}
+
+.btn-primary:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:
+            0 20px 35px rgba(34,211,238,.35);
+
+}
+
+.btn-secondary{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    padding:.9rem 1.8rem;
+
+    border-radius:999px;
+
+    border:1px solid rgba(255,255,255,.1);
+
+    background:rgba(255,255,255,.05);
+
+    color:white;
+
+    transition:.35s;
+
+}
+
+.btn-secondary:hover{
+
+    background:rgba(255,255,255,.09);
+
+}
+
+/* ===========================================
+   CARDS
+=========================================== */
+
+.ai-card{
+
+    background:rgba(255,255,255,.05);
+
+    border:1px solid rgba(255,255,255,.08);
+
+    border-radius:24px;
+
+    backdrop-filter:blur(20px);
+
+    transition:.35s;
+
+}
+
+.ai-card:hover{
+
+    transform:translateY(-8px);
+
+    border-color:rgba(34,211,238,.3);
+
+    box-shadow:
+            0 25px 50px rgba(0,0,0,.35);
+
+}
+/* ===========================================
+   ANIMATIONS
+=========================================== */
+
+@keyframes float {
+    0% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-15px);
+    }
+
+    100% {
+        transform: translateY(0px);
+    }
+}
+
+.animate-float {
+    animation: float 6s ease-in-out infinite;
+}
+
+@keyframes pulseGlow {
+    0% {
+        box-shadow: 0 0 0 rgba(34, 211, 238, 0);
+    }
+
+    50% {
+        box-shadow: 0 0 35px rgba(34, 211, 238, 0.4);
+    }
+
+    100% {
+        box-shadow: 0 0 0 rgba(34, 211, 238, 0);
+    }
+}
+
+.animate-glow {
+    animation: pulseGlow 3s infinite;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-up {
+    animation: fadeUp .8s ease;
+}
+
+/* ===========================================
+   GRID BACKGROUND
+=========================================== */
+
+.bg-grid {
+    background-image:
+            linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
+
+    background-size: 50px 50px;
+}
+
+/* ===========================================
+   SECTION
+=========================================== */
+
+.section {
+    padding: 120px 0;
+}
+
+.container-custom {
+    width: 100%;
+    max-width: 1280px;
+    margin: auto;
+    padding-left: 24px;
+    padding-right: 24px;
+}
+
+/* ===========================================
+   BADGES
+=========================================== */
+
+.badge-ai {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: .5rem 1rem;
+
+    border-radius: 999px;
+
+    background: rgba(6,182,212,.1);
+
+    border: 1px solid rgba(6,182,212,.25);
+
+    color: #67e8f9;
+
+    font-size: .9rem;
+
+    font-weight: 600;
+}
+
+/* ===========================================
+   SELECTION
+=========================================== */
+
+::selection {
+    background: #06b6d4;
+    color: white;
+}
+
+/* ===========================================
+   RESPONSIVE
+=========================================== */
+
+@media (max-width:1024px){
+
+    .hero-title{
+
+        font-size:3rem;
+
+    }
+
+    .section{
+
+        padding:90px 0;
+
+    }
+
+}
+
+@media (max-width:768px){
+
+    .hero-title{
+
+        font-size:2.4rem;
+
+        line-height:1.2;
+
+    }
+
+    .container-custom{
+
+        padding-left:18px;
+
+        padding-right:18px;
+
+    }
+
+    .btn-primary,
+    .btn-secondary{
+
+        width:100%;
+
+        justify-content:center;
+
+    }
+
+}
+
+@media (max-width:640px){
+
+    .hero-title{
+
+        font-size:2rem;
+
+    }
+
+    .section{
+
+        padding:70px 0;
+
+    }
+
+}
+
+/* ===========================================
+   END
+=========================================== */

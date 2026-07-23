@@ -1,0 +1,480 @@
+/* =====================================================
+   IntelSense AI
+   How It Works Section
+   Premium AI SaaS Theme
+===================================================== */
+
+
+/* ================================
+   SECTION
+================================ */
+
+.how-section {
+
+    position: relative;
+
+    padding: 100px 8%;
+
+    background:
+            radial-gradient(
+                    circle at top left,
+                    rgba(34,211,238,0.12),
+                    transparent 35%
+            ),
+
+            #020617;
+
+    overflow: hidden;
+
+}
+
+
+/* Background Glow */
+
+.how-section::before {
+
+    content:"";
+
+    position:absolute;
+
+    width:400px;
+
+    height:400px;
+
+    top:0;
+
+    right:-150px;
+
+    background:
+            radial-gradient(
+                    circle,
+                    rgba(139,92,246,0.25),
+                    transparent 70%
+            );
+
+    filter:blur(40px);
+
+}
+
+
+/* ================================
+   CONTAINER
+================================ */
+
+.how-container {
+
+    max-width:1200px;
+
+    margin:auto;
+
+    position:relative;
+
+    z-index:2;
+
+}
+
+
+/* ================================
+   HEADER
+================================ */
+
+.how-header {
+
+    text-align:center;
+
+    max-width:750px;
+
+    margin:0 auto 70px;
+
+}
+
+
+.how-title {
+
+    font-size:48px;
+
+    font-weight:800;
+
+    color:#f8fafc;
+
+    margin-bottom:18px;
+
+}
+
+
+.how-title span {
+
+    background:
+            linear-gradient(
+                    90deg,
+                    #22d3ee,
+                    #8b5cf6
+            );
+
+    -webkit-background-clip:text;
+
+    color:transparent;
+
+}
+
+
+.how-description {
+
+    color:#94a3b8;
+
+    font-size:18px;
+
+    line-height:1.8;
+
+}
+
+
+/* ================================
+   STEPS GRID
+================================ */
+
+.how-grid {
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(4,1fr);
+
+    gap:30px;
+
+}
+
+
+
+/* ================================
+   CARD
+================================ */
+
+.how-card {
+
+    position:relative;
+
+    padding:35px 28px;
+
+    border-radius:28px;
+
+
+    background:
+            rgba(15,23,42,0.75);
+
+
+    border:
+
+            1px solid
+            rgba(255,255,255,0.08);
+
+
+    backdrop-filter:blur(20px);
+
+
+    transition:0.35s ease;
+
+
+}
+
+
+
+.how-card:hover {
+
+    transform:
+            translateY(-12px);
+
+
+    border-color:
+
+            rgba(34,211,238,0.45);
+
+
+    box-shadow:
+
+            0 25px 60px
+            rgba(34,211,238,0.15);
+
+}
+
+
+
+/* ================================
+   STEP NUMBER
+================================ */
+
+.how-number {
+
+    position:absolute;
+
+    top:-18px;
+
+    left:28px;
+
+
+    width:45px;
+
+    height:45px;
+
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+
+    border-radius:50%;
+
+
+    font-size:18px;
+
+    font-weight:700;
+
+
+    color:#020617;
+
+
+    background:
+
+            linear-gradient(
+                    135deg,
+                    #22d3ee,
+                    #8b5cf6
+            );
+
+
+}
+
+
+
+/* ================================
+   ICON
+================================ */
+
+.how-icon {
+
+    width:70px;
+
+    height:70px;
+
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+
+    margin-bottom:25px;
+
+
+    border-radius:22px;
+
+
+    font-size:30px;
+
+
+    color:#22d3ee;
+
+
+    background:
+
+            rgba(34,211,238,0.12);
+
+
+    border:
+
+            1px solid
+            rgba(34,211,238,0.25);
+
+
+}
+
+
+
+/* ================================
+   CARD TITLE
+================================ */
+
+.how-card-title {
+
+    color:#f8fafc;
+
+    font-size:22px;
+
+    font-weight:700;
+
+    margin-bottom:14px;
+
+}
+
+
+
+/* ================================
+   CARD TEXT
+================================ */
+
+.how-card-text {
+
+    color:#94a3b8;
+
+    line-height:1.7;
+
+    font-size:15px;
+
+}
+
+
+
+/* ================================
+   CONNECTOR LINE
+================================ */
+
+.how-card:not(:last-child)::after {
+
+
+    content:"";
+
+
+    position:absolute;
+
+
+    top:50%;
+
+
+    right:-30px;
+
+
+    width:30px;
+
+
+    height:2px;
+
+
+    background:
+
+            linear-gradient(
+                    90deg,
+                    #22d3ee,
+                    transparent
+            );
+
+
+}
+
+
+
+/* ================================
+   ANIMATION GLOW
+================================ */
+
+.how-card::before {
+
+
+    content:"";
+
+
+    position:absolute;
+
+
+    inset:0;
+
+
+    border-radius:28px;
+
+
+    background:
+
+            linear-gradient(
+                    135deg,
+                    rgba(34,211,238,0.15),
+                    transparent
+            );
+
+
+    opacity:0;
+
+
+    transition:0.35s;
+
+
+
+}
+
+
+
+.how-card:hover::before {
+
+    opacity:1;
+
+}
+
+
+
+/* ================================
+   RESPONSIVE
+================================ */
+
+
+@media(max-width:1100px){
+
+
+    .how-grid {
+
+        grid-template-columns:
+        repeat(2,1fr);
+
+    }
+
+
+    .how-card:not(:last-child)::after {
+
+        display:none;
+
+    }
+
+
+}
+
+
+
+@media(max-width:700px){
+
+
+    .how-section {
+
+        padding:70px 5%;
+
+    }
+
+
+    .how-title {
+
+        font-size:34px;
+
+    }
+
+
+    .how-description {
+
+        font-size:15px;
+
+    }
+
+
+    .how-grid {
+
+        grid-template-columns:1fr;
+
+    }
+
+
+    .how-card {
+
+        padding:30px 22px;
+
+    }
+
+
+}

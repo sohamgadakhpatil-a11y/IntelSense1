@@ -1,0 +1,132 @@
+/* ==========================================
+   INTELSENSE AI DESIGN SYSTEM
+========================================== */
+
+/* Colors */
+
+:root{
+
+    --primary:#06b6d4;
+    --primary-light:#22d3ee;
+    --primary-dark:#0891b2;
+
+    --secondary:#3b82f6;
+    --secondary-light:#60a5fa;
+    --secondary-dark:#2563eb;
+
+    --accent:#8b5cf6;
+    --accent-light:#a78bfa;
+    --accent-dark:#7c3aed;
+
+    --success:#22c55e;
+    --warning:#f59e0b;
+    --danger:#ef4444;
+
+    --white:#ffffff;
+    --black:#000000;
+
+    /* Background */
+
+    --bg-primary:#020617;
+    --bg-secondary:#0f172a;
+    --bg-tertiary:#111827;
+    --bg-card:rgba(15,23,42,.72);
+    --bg-glass:rgba(255,255,255,.05);
+
+    /* Text */
+
+    --text-primary:#ffffff;
+    --text-secondary:#cbd5e1;
+    --text-muted:#94a3b8;
+
+    /* Border */
+
+    --border:rgba(255,255,255,.08);
+    --border-light:rgba(255,255,255,.15);
+
+    /* Gradient */
+
+    --gradient-primary:
+            linear-gradient(
+                    135deg,
+                    #06b6d4,
+                    #2563eb);
+
+    --gradient-secondary:
+            linear-gradient(
+                    135deg,
+                    #3b82f6,
+                    #8b5cf6);
+
+    --gradient-success:
+            linear-gradient(
+                    135deg,
+                    #22c55e,
+                    #16a34a);
+
+    --gradient-danger:
+            linear-gradient(
+                    135deg,
+                    #ef4444,
+                    #dc2626);
+
+    --gradient-ai:
+            linear-gradient(
+                    90deg,
+                    #22d3ee,
+                    #3b82f6,
+                    #8b5cf6);
+
+    --gradient-card:
+            linear-gradient(
+                    135deg,
+                    rgba(255,255,255,.08),
+                    rgba(255,255,255,.03));
+
+    /* Radius */
+
+    --radius-xs:6px;
+    --radius-sm:10px;
+    --radius-md:16px;
+    --radius-lg:22px;
+    --radius-xl:30px;
+    --radius-full:999px;
+
+    /* Shadow */
+
+    --shadow-sm:
+            0 5px 15px rgba(0,0,0,.18);
+
+    --shadow-md:
+            0 15px 35px rgba(0,0,0,.28);
+
+    --shadow-lg:
+            0 30px 70px rgba(0,0,0,.35);
+
+    --shadow-glow:
+            0 0 40px rgba(34,211,238,.25);
+
+    --shadow-card:
+            0 25px 55px rgba(0,0,0,.32);
+
+    /* Blur */
+
+    --blur-sm:10px;
+    --blur-md:18px;
+    --blur-lg:28px;
+
+    /* Transition */
+
+    --transition-fast:.25s;
+    --transition:.35s;
+    --transition-slow:.6s;
+
+    /* Width */
+
+    --container:1280px;
+
+    /* Navbar */
+
+    --navbar-height:84px;
+
+}

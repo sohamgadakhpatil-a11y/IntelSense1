@@ -1,0 +1,1019 @@
+/* ==========================================
+   HERO SECTION
+========================================== */
+
+.hero{
+
+    position:relative;
+
+    min-height:100vh;
+
+    display:flex;
+
+    align-items:center;
+
+    overflow:hidden;
+
+    padding-top:90px;
+
+    background:
+            radial-gradient(circle at top left,#0f3d66 0%,transparent 30%),
+            radial-gradient(circle at top right,#162456 0%,transparent 35%),
+            radial-gradient(circle at bottom,#08111f 0%,transparent 60%),
+            #020617;
+
+}
+
+.hero::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    background-image:
+
+            linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),
+
+            linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);
+
+    background-size:45px 45px;
+
+    opacity:.5;
+
+}
+
+/* ==========================================
+   HERO CONTAINER
+========================================== */
+
+.hero-container{
+
+    position:relative;
+
+    z-index:2;
+
+    width:100%;
+
+    max-width:1280px;
+
+    margin:auto;
+
+    padding:0 24px;
+
+    display:grid;
+
+    grid-template-columns:1.1fr .9fr;
+
+    align-items:center;
+
+    gap:70px;
+
+}
+
+/* ==========================================
+   LEFT CONTENT
+========================================== */
+
+.hero-left{
+
+    position:relative;
+
+}
+
+.hero-badge{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    padding:10px 22px;
+
+    border-radius:999px;
+
+    background:rgba(34,211,238,.12);
+
+    border:1px solid rgba(34,211,238,.25);
+
+    color:#67e8f9;
+
+    font-weight:600;
+
+    margin-bottom:28px;
+
+}
+
+.hero-title{
+
+    font-size:4.8rem;
+
+    line-height:1.05;
+
+    font-weight:900;
+
+    color:#ffffff;
+
+}
+
+.hero-title span{
+
+    background:linear-gradient(
+
+            90deg,
+
+            #22d3ee,
+
+            #3b82f6,
+
+            #8b5cf6
+
+    );
+
+    -webkit-background-clip:text;
+
+    -webkit-text-fill-color:transparent;
+
+}
+
+.hero-description{
+
+    margin-top:32px;
+
+    font-size:1.15rem;
+
+    line-height:2;
+
+    color:#94a3b8;
+
+    max-width:620px;
+
+}
+
+/* ==========================================
+   BUTTONS
+========================================== */
+
+.hero-buttons{
+
+    margin-top:40px;
+
+    display:flex;
+
+    gap:20px;
+
+    flex-wrap:wrap;
+
+}
+
+.hero-buttons .btn-primary{
+
+    min-width:180px;
+
+}
+
+.hero-buttons .btn-secondary{
+
+    min-width:180px;
+
+}
+
+/* ==========================================
+   HERO STATS
+========================================== */
+
+.hero-stats{
+
+    margin-top:60px;
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:22px;
+
+}
+
+.hero-stat{
+
+    background:rgba(255,255,255,.05);
+
+    border:1px solid rgba(255,255,255,.08);
+
+    border-radius:20px;
+
+    padding:24px;
+
+    transition:.35s;
+
+}
+
+.hero-stat:hover{
+
+    transform:translateY(-8px);
+
+    border-color:rgba(34,211,238,.3);
+
+}
+
+.hero-stat h2{
+
+    font-size:2rem;
+
+    font-weight:800;
+
+    color:white;
+
+}
+
+.hero-stat p{
+
+    margin-top:8px;
+
+    color:#94a3b8;
+
+}
+/* ==========================================
+   HERO RIGHT
+========================================== */
+
+.hero-right{
+
+    position:relative;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
+/* ==========================================
+   AI DASHBOARD
+========================================== */
+
+.hero-dashboard{
+
+    position:relative;
+
+    width:100%;
+
+    max-width:540px;
+
+    background:rgba(15,23,42,.82);
+
+    backdrop-filter:blur(25px);
+
+    border:1px solid rgba(255,255,255,.08);
+
+    border-radius:30px;
+
+    padding:30px;
+
+    box-shadow:0 30px 80px rgba(0,0,0,.45);
+
+    overflow:hidden;
+
+}
+
+.hero-dashboard::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    background:linear-gradient(
+            135deg,
+            rgba(34,211,238,.08),
+            transparent 65%);
+
+    pointer-events:none;
+
+}
+
+/* ==========================================
+   DASHBOARD HEADER
+========================================== */
+
+.dashboard-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:30px;
+
+}
+
+.dashboard-title{
+
+    font-size:1.4rem;
+
+    font-weight:700;
+
+    color:white;
+
+}
+
+.dashboard-status{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:8px;
+
+    color:#22c55e;
+
+    font-size:.9rem;
+
+}
+
+.status-dot{
+
+    width:10px;
+
+    height:10px;
+
+    border-radius:50%;
+
+    background:#22c55e;
+
+    animation:pulseGlow 2s infinite;
+
+}
+
+/* ==========================================
+   METRIC GRID
+========================================== */
+
+.metric-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(2,1fr);
+
+    gap:18px;
+
+}
+
+.metric-card{
+
+    background:rgba(255,255,255,.05);
+
+    border:1px solid rgba(255,255,255,.08);
+
+    border-radius:18px;
+
+    padding:18px;
+
+    transition:.35s;
+
+}
+
+.metric-card:hover{
+
+    transform:translateY(-6px);
+
+    border-color:rgba(34,211,238,.3);
+
+}
+
+.metric-value{
+
+    font-size:2rem;
+
+    font-weight:800;
+
+    color:white;
+
+}
+
+.metric-label{
+
+    margin-top:8px;
+
+    color:#94a3b8;
+
+    font-size:.9rem;
+
+}
+
+/* ==========================================
+   CONFIDENCE BAR
+========================================== */
+
+.confidence{
+
+    margin-top:28px;
+
+}
+
+.confidence-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    margin-bottom:10px;
+
+    color:white;
+
+}
+
+.progress{
+
+    height:10px;
+
+    border-radius:999px;
+
+    background:rgba(255,255,255,.08);
+
+    overflow:hidden;
+
+}
+
+.progress-bar{
+
+    width:96%;
+
+    height:100%;
+
+    border-radius:999px;
+
+    background:linear-gradient(
+            90deg,
+            #22d3ee,
+            #3b82f6);
+
+}
+
+/* ==========================================
+   FLOATING CARDS
+========================================== */
+
+.floating-card{
+
+    position:absolute;
+
+    background:rgba(15,23,42,.92);
+
+    backdrop-filter:blur(18px);
+
+    border:1px solid rgba(255,255,255,.08);
+
+    border-radius:18px;
+
+    padding:18px 22px;
+
+    box-shadow:0 18px 45px rgba(0,0,0,.35);
+
+    animation:float 6s ease-in-out infinite;
+
+}
+
+.float-top{
+
+    top:-30px;
+
+    right:-40px;
+
+}
+
+.float-bottom{
+
+    bottom:-35px;
+
+    left:-35px;
+
+}
+
+.floating-card h4{
+
+    color:white;
+
+    margin-bottom:6px;
+
+}
+
+.floating-card span{
+
+    color:#94a3b8;
+
+    font-size:.9rem;
+
+}
+/* ==========================================
+   DASHBOARD HEADER
+========================================== */
+
+.dashboard-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:25px;
+
+}
+
+
+.dashboard-title{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    font-size:18px;
+
+    font-weight:600;
+
+    color:#f8fafc;
+
+}
+
+
+.dashboard-title svg{
+
+    color:#22d3ee;
+
+    font-size:22px;
+
+}
+
+
+
+.dashboard-status{
+
+    padding:6px 14px;
+
+    border-radius:50px;
+
+    background:rgba(34,211,238,.12);
+
+    border:1px solid rgba(34,211,238,.3);
+
+    color:#22d3ee;
+
+    font-size:12px;
+
+    font-weight:600;
+
+}
+
+
+
+/* ==========================================
+   AI RESULT CARD
+========================================== */
+
+
+.ai-result-card{
+
+    padding:25px;
+
+    border-radius:24px;
+
+    background:
+            rgba(2,6,23,.65);
+
+    border:
+
+            1px solid rgba(255,255,255,.08);
+
+    margin-bottom:20px;
+
+}
+
+
+
+.ai-result-top{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:20px;
+
+}
+
+
+
+.ai-result-title{
+
+    color:#94a3b8;
+
+    font-size:14px;
+
+}
+
+
+
+.ai-result-value{
+
+    font-size:32px;
+
+    font-weight:700;
+
+    background:
+
+            linear-gradient(
+                    90deg,
+                    #22d3ee,
+                    #8b5cf6
+            );
+
+    -webkit-background-clip:text;
+
+    color:transparent;
+
+}
+
+
+
+
+/* ==========================================
+   SENTIMENT GRAPH
+========================================== */
+
+
+.sentiment-chart{
+
+    display:flex;
+
+    align-items:flex-end;
+
+    justify-content:center;
+
+    gap:14px;
+
+    height:140px;
+
+    margin-top:25px;
+
+}
+
+
+
+.chart-bar{
+
+    width:28px;
+
+    border-radius:20px;
+
+    background:
+
+            linear-gradient(
+                    180deg,
+                    #22d3ee,
+                    #2563eb
+            );
+
+    animation:
+
+            chartGrow 1.5s ease forwards;
+
+}
+
+
+
+.chart-bar:nth-child(1){
+
+    height:55%;
+
+}
+
+
+.chart-bar:nth-child(2){
+
+    height:85%;
+
+}
+
+
+.chart-bar:nth-child(3){
+
+    height:45%;
+
+}
+
+
+.chart-bar:nth-child(4){
+
+    height:95%;
+
+}
+
+
+.chart-bar:nth-child(5){
+
+    height:70%;
+
+}
+
+
+
+@keyframes chartGrow{
+
+    from{
+
+        transform:scaleY(0);
+
+        opacity:0;
+
+    }
+
+
+    to{
+
+        transform:scaleY(1);
+
+        opacity:1;
+
+    }
+
+}
+
+
+
+/* ==========================================
+   FLOATING AI ELEMENTS
+========================================== */
+
+
+.hero-floating{
+
+    position:absolute;
+
+    border-radius:20px;
+
+    padding:15px 20px;
+
+    background:
+
+            rgba(15,23,42,.75);
+
+    backdrop-filter:blur(20px);
+
+    border:
+
+            1px solid rgba(255,255,255,.1);
+
+    box-shadow:
+
+            0 20px 50px rgba(0,0,0,.35);
+
+    animation:
+
+            float 6s ease-in-out infinite;
+
+}
+
+
+
+.hero-floating.one{
+
+    top:8%;
+
+    right:-40px;
+
+}
+
+
+
+.hero-floating.two{
+
+    bottom:12%;
+
+    left:-50px;
+
+    animation-delay:2s;
+
+}
+
+
+
+.hero-floating span{
+
+    color:#22d3ee;
+
+    font-weight:700;
+
+}
+
+
+
+@keyframes float{
+
+    0%,
+    100%{
+
+        transform:translateY(0);
+
+    }
+
+
+    50%{
+
+        transform:translateY(-15px);
+
+    }
+
+}
+
+
+
+/* ==========================================
+   HERO GLOW EFFECTS
+========================================== */
+
+
+.hero-glow{
+
+    position:absolute;
+
+    width:450px;
+
+    height:450px;
+
+    border-radius:50%;
+
+    background:
+
+            radial-gradient(
+                    circle,
+                    rgba(34,211,238,.25),
+                    transparent 70%
+            );
+
+    filter:blur(20px);
+
+    z-index:-1;
+
+}
+
+
+
+.hero-glow.left{
+
+    left:-180px;
+
+    top:80px;
+
+}
+
+
+
+.hero-glow.right{
+
+    right:-200px;
+
+    bottom:0;
+
+}
+
+
+
+/* ==========================================
+   RESPONSIVE DESIGN
+========================================== */
+
+
+@media(max-width:1100px){
+
+
+    .hero-container{
+
+        grid-template-columns:
+
+        1fr;
+
+        text-align:center;
+
+    }
+
+
+    .hero-buttons{
+
+        justify-content:center;
+
+    }
+
+
+    .hero-description{
+
+        margin:auto;
+
+    }
+
+
+    .hero-right{
+
+        margin-top:50px;
+
+    }
+
+
+}
+
+
+
+@media(max-width:768px){
+
+
+    .hero{
+
+        padding:
+
+                100px 20px 60px;
+
+    }
+
+
+
+    .hero-title{
+
+        font-size:42px;
+
+    }
+
+
+
+    .hero-subtitle{
+
+        font-size:16px;
+
+    }
+
+
+
+    .hero-dashboard{
+
+        padding:20px;
+
+        border-radius:22px;
+
+    }
+
+
+
+    .hero-floating{
+
+        display:none;
+
+    }
+
+
+
+}
+
+
+
+@media(max-width:480px){
+
+
+    .hero-title{
+
+        font-size:34px;
+
+    }
+
+
+
+    .hero-buttons{
+
+        flex-direction:column;
+
+    }
+
+
+
+    .hero-btn{
+
+        width:100%;
+
+    }
+
+
+
+    .dashboard-title{
+
+        font-size:15px;
+
+    }
+
+
+}

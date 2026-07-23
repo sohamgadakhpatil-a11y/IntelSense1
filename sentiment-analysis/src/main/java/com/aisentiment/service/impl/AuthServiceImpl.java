@@ -15,6 +15,7 @@ import com.aisentiment.service.otp.OtpService;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -201,19 +202,23 @@ public class AuthServiceImpl implements AuthService {
     }
 
     @Override
-    public boolean verifyOtp(VerifyOtpRequest request) {
+    public void verifyOtp(VerifyOtpRequest request) {
 
-        return otpService.verifyOtp(
+        boolean verified = otpService.verifyOtp(
                 request.getEmail(),
                 request.getOtp()
         );
 
+        if (!verified) {
+            throw new RuntimeException("OTP verification failed.");
+        }
+
     }
 
     @Override
-    public void resendOtp(String email) {
+    public void resendOtp(ResendOtpRequest request) {
 
-        User user = userRepository.findByEmail(email)
+        User user = userRepository.findByEmail(request.getEmail())
                 .orElseThrow(() ->
                         new RuntimeException("User not found."));
 
@@ -251,19 +256,14 @@ public class AuthServiceImpl implements AuthService {
     }
 
     @Override
-    public void changePassword(ChangePasswordRequest request) {
-
-        Authentication authentication =
-                SecurityContextHolder.getContext().getAuthentication();
-
-        String email = authentication.getName();
+    public void changePassword(String email, ChangePasswordRequest request) {
 
         User user = userRepository.findByEmail(email)
                 .orElseThrow(() ->
                         new RuntimeException("User not found."));
 
         if (!passwordEncoder.matches(
-                request.getOldPassword(),
+                request.getCurrentPassword(),
                 user.getPassword())) {
 
             throw new RuntimeException("Old password is incorrect.");

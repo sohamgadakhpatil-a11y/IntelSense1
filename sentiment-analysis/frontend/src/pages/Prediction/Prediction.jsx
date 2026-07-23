@@ -2,6 +2,8 @@ import React, { useState } from "react";
 
 import { motion } from "framer-motion";
 
+import { predictSentiment } from "../../services/api";
+
 import {
     FaBrain,
     FaRobot,
@@ -20,7 +22,7 @@ import GlassCard from "../../components/ui/GlassCard";
 import Badge from "../../components/ui/Badge";
 import ProgressBar from "../../components/ui/ProgressBar";
 import Button from "../../components/ui/Button";
-import Textarea from "../../components/ui/Textarea";
+import Textarea from "../../components/ui/TextArea";
 import MetricCard from "../../components/ui/MetricCard";
 
 
@@ -31,58 +33,57 @@ const Prediction = () => {
     const [text, setText] = useState("");
 
     const [prediction, setPrediction] = useState(null);
+    const [loading, setLoading] = useState(false);
+    const [error, setError] = useState("");
 
+    const mapPrediction = (response) => {
+        const sentiment = response?.sentiment || "Neutral";
+        const confidence = Math.round((response?.confidence || 0) * 100);
 
+        const normalized = sentiment.toLowerCase();
 
-    const handlePrediction = () => {
+        if (normalized === "negative") {
+            return {
+                sentiment,
+                confidence,
+                icon: <FaFrown />,
+                variant: "danger",
+            };
+        }
 
+        if (normalized === "positive") {
+            return {
+                sentiment,
+                confidence,
+                icon: <FaSmile />,
+                variant: "success",
+            };
+        }
 
-        if(!text.trim()) return;
+        return {
+            sentiment: sentiment || "Neutral",
+            confidence,
+            icon: <FaMeh />,
+            variant: "warning",
+        };
+    };
 
+    const handlePrediction = async () => {
+        if (!text.trim()) return;
 
+        setLoading(true);
+        setError("");
+        setPrediction(null);
 
-        // Temporary AI prediction simulation
-        // Replace with FastAPI backend API call later
-
-        const results = [
-
-            {
-                sentiment:"Positive",
-                confidence:94,
-                icon:<FaSmile />,
-                variant:"success",
-            },
-
-            {
-                sentiment:"Neutral",
-                confidence:78,
-                icon:<FaMeh />,
-                variant:"warning",
-            },
-
-            {
-                sentiment:"Negative",
-                confidence:89,
-                icon:<FaFrown />,
-                variant:"danger",
-            },
-
-        ];
-
-
-
-        const random =
-            results[
-                Math.floor(
-                    Math.random() * results.length
-                )
-                ];
-
-
-
-        setPrediction(random);
-
-
+        try {
+            const response = await predictSentiment(text.trim());
+            setPrediction(mapPrediction(response?.data));
+        } catch (err) {
+            console.error(err);
+            setError(err?.response?.data?.message || "Unable to connect to the AI backend right now.");
+        } finally {
+            setLoading(false);
+        }
     };
 
 
@@ -242,6 +243,8 @@ const Prediction = () => {
                         onClick={
                             handlePrediction
                         }
+                        loading={loading}
+                        disabled={loading || !text.trim()}
 
                         className="
                         mt-6
@@ -288,15 +291,16 @@ const Prediction = () => {
 
 
 
-                    {
-                        prediction
-                            ?
-
-                            <div
-                                className="
+                    {error ? (
+                        <div className="rounded-xl border border-red-500/30 bg-red-500/10 p-4 text-sm text-red-300">
+                            {error}
+                        </div>
+                    ) : prediction ? (
+                        <div
+                            className="
                             space-y-6
                             "
-                            >
+                        >
 
 
 
@@ -405,24 +409,17 @@ const Prediction = () => {
                             </div>
 
 
-                            :
-
-
-                            <div
-                                className="
+                    ) : (
+                        <div
+                            className="
                             text-center
                             text-gray-500
                             py-16
                             "
-                            >
-
-                                Submit feedback to
-                                generate prediction.
-
-
-                            </div>
-
-                    }
+                        >
+                            Submit feedback to generate prediction.
+                        </div>
+                    )}
 
 
 

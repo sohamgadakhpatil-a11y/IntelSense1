@@ -2,6 +2,7 @@ package com.aisentiment.config;
 
 import com.aisentiment.jwt.JwtAuthenticationEntryPoint;
 import com.aisentiment.jwt.JwtAuthenticationFilter;
+import com.aisentiment.security.CustomUserDetailsService;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -72,11 +73,9 @@ public class SecurityConfig {
                         .requestMatchers(
 
                                 "/api/auth/**",
-
+                                "/api/ai/predict",
                                 "/swagger-ui/**",
-
                                 "/v3/api-docs/**",
-
                                 "/swagger-ui.html"
 
                         ).permitAll()
